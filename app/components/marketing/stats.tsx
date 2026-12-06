@@ -3,8 +3,8 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { label: "On-Chain Instructions", value: "16" },
-  { label: "LiteSVM Tests Passing", value: "42" },
+  { label: "On-Chain Instructions", value: "18" },
+  { label: "LiteSVM Tests Passing", value: "38" },
   { label: "Markets Settled Live", value: "2" },
   { label: "Admin-Decided Outcomes", value: "0" },
 ];
