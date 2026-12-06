@@ -24,7 +24,7 @@ export function MarketingHero() {
                 background: "var(--vd-brand-light)",
               }}
             />
-            <span>Live on Solana Devnet · 16 instructions shipped</span>
+            <span>Live on Solana Devnet · 18 instructions shipped</span>
           </div>
 
           <h1 className="vd-hero-title" style={{ marginBottom: "1rem" }}>

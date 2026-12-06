@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { AppShell } from "@/components/dashboard/app-shell";
 import { MarketDetail } from "./market-detail";
 
-// This page renders live on-chain state (wallet connection, real-time market
-// status) via a client component - it can't be statically prerendered.
+// This page renders live on-chain state via a client component, so it must
+// block on connection() to get a fresh request-time render instead of a
+// cached static shell (see receipt/[id]/page.tsx for the same issue).
 export const instant = false;
 
 export async function generateMetadata({
@@ -23,6 +25,9 @@ export default async function MarketPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  // Same stale-shell risk as the receipt page: force request-time rendering
+  // so Vercel never caches a cold-load shot of live on-chain state.
+  await connection();
   const { id } = await params;
   let marketId: bigint;
   try {
