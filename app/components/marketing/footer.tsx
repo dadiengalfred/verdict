@@ -5,8 +5,14 @@ import { useEffect, useState } from "react";
 const BUILD_YEAR = 2026;
 
 export function MarketingFooter() {
+  // Reading the clock during render blocks static prerendering (and would
+  // otherwise bake the build year into the cached page forever), so this
+  // stays client-only via an effect rather than computed at render time.
   const [year, setYear] = useState(BUILD_YEAR);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const actual = new Date().getFullYear();
+    if (actual !== BUILD_YEAR) setYear(actual);
+  }, []);
 
   const navItems = [
     { label: "Home", href: "/" },

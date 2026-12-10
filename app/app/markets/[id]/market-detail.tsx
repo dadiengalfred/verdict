@@ -95,6 +95,8 @@ export function MarketDetail({ marketId }: { marketId: bigint }) {
   }
 
   const current = stageIndex(market.status);
+  // Intentional: re-reads the clock each render so the deadline check stays live, not memoized.
+  // eslint-disable-next-line react-hooks/purity
   const now = BigInt(Math.floor(Date.now() / 1000));
   const phaseOpen = now < market.phaseDeadline;
 

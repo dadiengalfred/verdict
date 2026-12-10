@@ -7,7 +7,6 @@ import { LayoutGrid, CircleDot, Gavel, CheckCircle2 } from "lucide-react";
 import { AppShell } from "@/components/dashboard/app-shell";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
 import {
   ChartContainer,
   ChartTooltip,
@@ -36,6 +35,27 @@ const STATUS_BADGE: Record<VerdictMarket["status"], "default" | "secondary" | "o
   finalized: "default",
   settled: "default",
 };
+
+/**
+ * The decoded account has no market-creation timestamp, only `endTs` - so
+ * there's no way to compute a true elapsed/duration fraction. (The previous
+ * version of this tried `(now / endTs) * 100`, which is a ratio of two
+ * absolute Unix timestamps, not elapsed-over-duration: since both sides are
+ * ~1.8 billion-ish and close together, that expression evaluates to ~100%
+ * for every open market regardless of whether it expires in an hour or a
+ * month - always showing a full progress bar.) Report the real time
+ * remaining instead of a fabricated percentage.
+ */
+function fmtTimeRemaining(endTs: bigint, nowSecs: number): string {
+  const secondsLeft = Number(endTs) - nowSecs;
+  if (secondsLeft <= 0) return "Expired";
+  const days = Math.floor(secondsLeft / 86400);
+  const hours = Math.floor((secondsLeft % 86400) / 3600);
+  const minutes = Math.floor((secondsLeft % 3600) / 60);
+  if (days > 0) return `Expires in ${days}d ${hours}h`;
+  if (hours > 0) return `Expires in ${hours}h ${minutes}m`;
+  return `Expires in ${minutes}m`;
+}
 
 const chartConfig = {
   count: { label: "Markets", color: "var(--primary)" },
@@ -152,12 +172,7 @@ export default function MarketsPage() {
               </CardHeader>
               <CardContent className="flex flex-col gap-3">
                 {markets.map((m) => {
-                  const now = Math.floor(Date.now() / 1000);
-                  const end = Number(m.endTs);
-                  const progress =
-                    m.status === "settled" || m.status === "finalized"
-                      ? 100
-                      : Math.max(0, Math.min(100, (now / end) * 100 || 0));
+                  const settled = m.status === "settled" || m.status === "finalized";
                   return (
                     <Link
                       key={m.marketId.toString()}
@@ -170,7 +185,12 @@ export default function MarketsPage() {
                         </span>
                         <Badge variant={STATUS_BADGE[m.status]}>{STATUS_LABEL[m.status]}</Badge>
                       </div>
-                      <Progress value={progress} aria-label="Time to expiry" />
+                      <span className="text-xs text-muted-foreground">
+                        {settled
+                          ? "Settled"
+                          : // eslint-disable-next-line react-hooks/purity -- intentional: re-reads the clock each render for a live countdown.
+                            fmtTimeRemaining(m.endTs, Math.floor(Date.now() / 1000))}
+                      </span>
                     </Link>
                   );
                 })}
