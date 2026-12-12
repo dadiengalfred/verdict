@@ -26,7 +26,7 @@ const NAV = [
 const FOOTER_LINKS = [
   { href: "/docs", label: "Docs", icon: BookOpen },
   { href: "https://www.npmjs.com/package/@verdict-protocol/sdk", label: "SDK", icon: Package, external: true },
-  { href: "https://github.com/XaidenLabs/verdict", label: "GitHub", icon: Link2, external: true },
+  { href: "https://github.com/dadiengalfred/verdict", label: "GitHub", icon: Link2, external: true },
 ]
 
 export function VerdictSidebar() {

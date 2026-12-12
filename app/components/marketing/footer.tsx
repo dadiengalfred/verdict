@@ -18,7 +18,7 @@ export function MarketingFooter() {
     { label: "Home", href: "/" },
     { label: "Features", href: "/#features" },
     { label: "Docs", href: "/docs" },
-    { label: "GitHub", href: "https://github.com/XaidenLabs/verdict" },
+    { label: "GitHub", href: "https://github.com/dadiengalfred/verdict" },
   ];
 
   return (
@@ -49,7 +49,7 @@ export function MarketingFooter() {
               Built for the Solana hackathon:
             </p>
             <a
-              href="https://github.com/XaidenLabs/verdict"
+              href="https://github.com/dadiengalfred/verdict"
               target="_blank"
               rel="noopener noreferrer"
               className="vd-footer-contact-link"
@@ -62,7 +62,7 @@ export function MarketingFooter() {
                 transition: "border-color 0.2s",
               }}
             >
-              github.com/XaidenLabs/verdict
+              github.com/dadiengalfred/verdict
             </a>
           </div>
 

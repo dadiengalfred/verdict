@@ -11,7 +11,7 @@ const navLinks = [
   { name: "How it Works", href: "/#how-it-works" },
   { name: "Docs", href: "/docs" },
   { name: "SDK", href: "https://www.npmjs.com/package/@verdict-protocol/sdk" },
-  { name: "GitHub", href: "https://github.com/XaidenLabs/verdict" },
+  { name: "GitHub", href: "https://github.com/dadiengalfred/verdict" },
 ];
 
 export function MarketingNavbar() {

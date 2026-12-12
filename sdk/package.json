@@ -18,12 +18,12 @@
   "author": "Verdict",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/XaidenLabs/verdict.git",
+    "url": "git+https://github.com/dadiengalfred/verdict.git",
     "directory": "sdk"
   },
-  "homepage": "https://github.com/XaidenLabs/verdict#readme",
+  "homepage": "https://github.com/dadiengalfred/verdict#readme",
   "bugs": {
-    "url": "https://github.com/XaidenLabs/verdict/issues"
+    "url": "https://github.com/dadiengalfred/verdict/issues"
   },
   "keywords": [
     "solana",

@@ -49,7 +49,7 @@ export function MarketingCTA() {
             Read the SDK Docs
           </Link>
           <a
-            href="https://github.com/XaidenLabs/verdict"
+            href="https://github.com/dadiengalfred/verdict"
             target="_blank"
             rel="noopener noreferrer"
             className="vd-btn vd-btn-secondary"
