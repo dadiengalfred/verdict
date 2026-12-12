@@ -4,7 +4,8 @@ import { runKeeperPass } from "@/lib/keeper";
 export const maxDuration = 60;
 
 /**
- * Hit by Vercel Cron (see vercel.json) every 10 minutes. Vercel adds
+ * Hit by Vercel Cron (see vercel.json) once a day at UTC midnight - Hobby-
+ * plan projects only get daily crons, not sub-daily ones. Vercel adds
  * `Authorization: Bearer $CRON_SECRET` automatically to cron-triggered
  * requests when CRON_SECRET is set as an env var - reject anything else so
  * this can't be used to drain the keeper wallet's fee balance by spam.

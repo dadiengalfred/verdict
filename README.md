@@ -384,6 +384,16 @@ and doesn't do today, each a deliberate choice, not an oversight:
   This keeps the jury pool honest while the protocol is new; a
   proof-of-personhood-based open jury (for example, via World ID) is designed
   and documented as the next step once there's a larger, proven user base.
+- **`submit_price_evidence` is permissionless on-chain, but nothing posts the
+  Pyth price update automatically yet.** The program will accept it from
+  anyone the moment a valid `PriceUpdateV2` account exists for the market's
+  feed; today that account has to come from a Pyth price pusher or a wallet
+  pasting one in on the market's page. (Pyth's free public Hermes API, the
+  obvious way to automate this, now requires a signed-up API key whose
+  Solana/VAA compatibility isn't confirmed - see `sdk/scripts/keeper.mjs`'s
+  comments.) Everything *downstream* of that - finalizing the price,
+  escalating a stale market, settling - runs on its own via the keeper
+  (`app/lib/keeper.ts`, on a Vercel Cron schedule), no human required.
 
 Full reasoning for every architectural choice, including ones not relevant to
 a first read, is logged in
