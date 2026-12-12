@@ -172,7 +172,6 @@ export default function MarketsPage() {
               </CardHeader>
               <CardContent className="flex flex-col gap-3">
                 {markets.map((m) => {
-                  const settled = m.status === "settled" || m.status === "finalized";
                   return (
                     <Link
                       key={m.marketId.toString()}
@@ -186,10 +185,12 @@ export default function MarketsPage() {
                         <Badge variant={STATUS_BADGE[m.status]}>{STATUS_LABEL[m.status]}</Badge>
                       </div>
                       <span className="text-xs text-muted-foreground">
-                        {settled
+                        {m.status === "settled"
                           ? "Settled"
-                          : // eslint-disable-next-line react-hooks/purity -- intentional: re-reads the clock each render for a live countdown.
-                            fmtTimeRemaining(m.endTs, Math.floor(Date.now() / 1000))}
+                          : m.status === "finalized"
+                            ? "Awaiting settlement"
+                            : // eslint-disable-next-line react-hooks/purity -- intentional: re-reads the clock each render for a live countdown.
+                              fmtTimeRemaining(m.endTs, Math.floor(Date.now() / 1000))}
                       </span>
                     </Link>
                   );
