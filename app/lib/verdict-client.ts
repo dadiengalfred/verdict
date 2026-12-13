@@ -28,6 +28,7 @@ export function verdictClient(connection: Connection, wallet: VerdictWallet): Ve
   return new Verdict(connection, wallet);
 }
 
+
 export async function fetchConfig(
   connection: Connection,
   programId: PublicKey = VERDICT_PROGRAM_ID,

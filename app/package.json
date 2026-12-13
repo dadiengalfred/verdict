@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "fumadocs-mdx && next dev",
-    "build": "fumadocs-mdx && next build",
-    "start": "next start",
+    "dev": "node init && fumadocs-mdx && next dev",
+    "build": "node init && fumadocs-mdx && next build",
+    "start": "node init && next start",
     "postinstall": "fumadocs-mdx",
     "lint": "eslint"
   },
