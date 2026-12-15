@@ -10,4 +10,3 @@ dist/
 next-env.d.ts
 .devnet-keys/
 .claude/
-config.bat
